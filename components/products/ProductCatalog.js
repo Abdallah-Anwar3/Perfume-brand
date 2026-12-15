@@ -1,32 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import CategoryFilter from "@/components/products/CategoryFilter";
 import ProductGrid from "@/components/products/ProductGrid";
+import { getStartingPrice } from "@/lib/products";
 
 const ALL = "الكل";
+const PAGE_SIZE = 12;
 
-export default function ProductCatalog({ products, categories }) {
-  const [selected, setSelected] = useState(ALL);
+const SORT_OPTIONS = [
+  { value: "featured", label: "المميز أولًا" },
+  { value: "price-asc", label: "السعر: من الأقل" },
+  { value: "price-desc", label: "السعر: من الأعلى" },
+];
 
-  const visible =
-    selected === ALL
-      ? products
-      : products.filter((product) => product.category === selected);
+export default function ProductCatalog({ products, categories, initialCategory }) {
+  const [selected, setSelected] = useState(
+    initialCategory && categories.includes(initialCategory) ? initialCategory : ALL,
+  );
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("featured");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  if (visible.length === 0) {
-    return (
-      <>
-        <CategoryFilter
-          categories={[ALL, ...categories]}
-          selected={selected}
-          onSelect={setSelected}
-        />
-        <p className="py-16 text-center text-lg">
-          لا توجد منتجات في هذه الفئة حاليًا. جرّب فئة أخرى أو راسلنا على واتساب.
-        </p>
-      </>
-    );
+  const visible = useMemo(() => {
+    const term = query.trim();
+    let list = products.filter((product) => selected === ALL || product.category === selected);
+
+    if (term) {
+      list = list.filter((product) =>
+        [
+          product.name,
+          product.description,
+          ...(product.notes?.top ?? []),
+          ...(product.notes?.heart ?? []),
+          ...(product.notes?.base ?? []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .includes(term),
+      );
+    }
+
+    if (sort === "price-asc") {
+      return [...list].sort((a, b) => getStartingPrice(a) - getStartingPrice(b));
+    }
+    if (sort === "price-desc") {
+      return [...list].sort((a, b) => getStartingPrice(b) - getStartingPrice(a));
+    }
+    return [...list].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false));
+  }, [products, selected, query, sort]);
+
+  const shown = visible.slice(0, visibleCount);
+
+  function update(run) {
+    run();
+    setVisibleCount(PAGE_SIZE);
   }
 
   return (
@@ -34,9 +62,59 @@ export default function ProductCatalog({ products, categories }) {
       <CategoryFilter
         categories={[ALL, ...categories]}
         selected={selected}
-        onSelect={setSelected}
+        onSelect={(category) => update(() => setSelected(category))}
       />
-      <ProductGrid products={visible} />
+
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <label className="flex-1">
+          <span className="sr-only">ابحث عن عطر</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => update(() => setQuery(event.target.value))}
+            placeholder="ابحث باسم العطر أو النوتة"
+            className="w-full rounded-full border border-forest/30 bg-white px-5 py-2.5 text-base"
+          />
+        </label>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-deep/60">{visible.length} منتج</span>
+          <label>
+            <span className="sr-only">ترتيب المنتجات</span>
+            <select
+              value={sort}
+              onChange={(event) => update(() => setSort(event.target.value))}
+              className="rounded-full border border-forest/30 bg-white px-4 py-2.5 text-sm"
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="py-16 text-center text-lg">
+          لا توجد منتجات مطابقة. جرّب كلمة أخرى أو راسلنا على واتساب.
+        </p>
+      ) : (
+        <>
+          <ProductGrid products={shown} />
+          {visible.length > shown.length && (
+            <p className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                className="rounded-full border border-forest px-6 py-2.5 font-bold transition hover:bg-forest hover:text-cream"
+              >
+                عرض المزيد
+              </button>
+            </p>
+          )}
+        </>
+      )}
     </>
   );
 }

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductPurchase from "@/components/products/ProductPurchase";
+import RelatedProducts from "@/components/products/RelatedProducts";
 import {
   getAllProducts,
   getConcentrationLabel,
@@ -61,7 +63,26 @@ export default async function ProductPage({ params }) {
   };
 
   return (
-    <article className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
+    <>
+      <nav
+        aria-label="مسار التنقل"
+        className="mx-auto max-w-6xl px-4 pt-6 text-sm text-deep/60"
+      >
+        <Link href="/" className="transition hover:text-brass-ink">
+          الرئيسية
+        </Link>
+        <span aria-hidden="true" className="px-2">
+          /
+        </span>
+        <Link href="/products" className="transition hover:text-brass-ink">
+          المنتجات
+        </Link>
+        <span aria-hidden="true" className="px-2">
+          /
+        </span>
+        <span className="text-deep">{name}</span>
+      </nav>
+      <article className="mx-auto grid max-w-6xl gap-8 px-4 py-6 pb-28 md:grid-cols-2 md:pb-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -103,6 +124,8 @@ export default async function ProductPage({ params }) {
           </dl>
         )}
       </div>
-    </article>
+      </article>
+      <RelatedProducts product={product} />
+    </>
   );
 }

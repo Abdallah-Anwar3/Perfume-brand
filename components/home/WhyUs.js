@@ -21,14 +21,14 @@ const POINTS = [
 
 export default function WhyUs() {
   return (
-    <section className="bg-forest px-4 py-14 text-cream">
+    <section className="border-y border-forest/15 px-4 py-14">
       <SectionHeading>لماذا نحن</SectionHeading>
       <ul className="mx-auto grid max-w-5xl gap-8 text-center md:grid-cols-3">
         {POINTS.map(({ Icon, title, text }) => (
           <li key={title}>
-            <Icon className="mx-auto size-9 text-brass" aria-hidden="true" />
+            <Icon className="mx-auto size-9 text-brass-ink" aria-hidden="true" />
             <h3 className="mt-3 text-lg font-bold">{title}</h3>
-            <p className="mt-2 opacity-80">{text}</p>
+            <p className="mt-2 text-deep/75">{text}</p>
           </li>
         ))}
       </ul>

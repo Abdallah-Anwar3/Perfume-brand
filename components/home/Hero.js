@@ -1,30 +1,84 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { CAMPAIGN_SLIDES } from "@/data/campaign";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_TAGLINE } from "@/lib/site";
 
 export default function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const slide = CAMPAIGN_SLIDES[activeIndex];
+  const title = slide?.title ?? SITE_TAGLINE;
+
   return (
     <section className="bg-deep text-cream">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-2 md:py-16">
-        <div className="order-2 text-center md:order-1 md:text-right">
-          <h1 className="text-3xl font-bold leading-snug md:text-5xl md:leading-snug">
-            عطر يحكي عنك قبل أن تتكلم
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-[1440px] overflow-hidden md:aspect-[16/9]">
+        {slide?.image ? (
+          <>
+            <Image
+              src={slide.image}
+              alt={slide.imageAlt ?? ""}
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className={`object-cover ${slide.mobileImage ? "hidden md:block" : ""}`}
+            />
+            {slide.mobileImage && (
+              <Image
+                src={slide.mobileImage}
+                alt={slide.imageAlt ?? ""}
+                fill
+                sizes="100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover md:hidden"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/35 to-transparent" />
+          </>
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_0%,var(--color-forest)_0%,var(--color-deep)_65%)]" />
+        )}
+
+        <div className="relative z-10 flex h-full max-w-xl flex-col justify-end gap-4 p-6 md:p-12">
+          <h1 className="text-3xl font-extrabold leading-tight md:text-5xl md:leading-tight">
+            {title}
           </h1>
-          <p className="mt-4 text-lg opacity-80">
-            اختر عطرك المفضل واطلبه مباشرة عبر واتساب.
-          </p>
-          <WhatsAppButton source="hero" className="mt-8">اطلب على واتساب</WhatsAppButton>
+          {slide?.subtitle && <p className="text-lg opacity-90">{slide.subtitle}</p>}
+          {slide?.href ? (
+            <Link
+              href={slide.href}
+              className="inline-flex w-fit items-center justify-center rounded-full bg-brass px-7 py-3 font-bold text-deep transition hover:brightness-110"
+            >
+              {slide.ctaLabel ?? "اكتشف المجموعة"}
+            </Link>
+          ) : (
+            <WhatsAppButton source="hero" className="w-fit">
+              اطلب على واتساب
+            </WhatsAppButton>
+          )}
         </div>
-        <Image
-          src="/hero.webp"
-          alt={SITE_NAME}
-          width={1200}
-          height={1500}
-          sizes="(min-width: 768px) 448px, 100vw"
-          loading="eager"
-          fetchPriority="high"
-          className="order-1 mx-auto aspect-square w-full md:aspect-[4/5] max-w-md rounded-2xl object-cover md:order-2"
-        />
+
+        {CAMPAIGN_SLIDES.length > 1 && (
+          <ul className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+            {CAMPAIGN_SLIDES.map((item, index) => (
+              <li key={item.title}>
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`الشريحة ${index + 1}`}
+                  aria-pressed={index === activeIndex}
+                  className={`size-2.5 rounded-full transition ${
+                    index === activeIndex ? "bg-brass" : "bg-cream/50 hover:bg-cream"
+                  }`}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

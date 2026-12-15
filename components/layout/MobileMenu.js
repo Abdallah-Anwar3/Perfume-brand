@@ -1,10 +1,11 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import NavLinks from "@/components/layout/NavLinks";
 
-export default function MobileMenu() {
+export default function MobileMenu({ categories = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef(null);
 
@@ -46,9 +47,24 @@ export default function MobileMenu() {
       {isOpen && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-t border-forest bg-deep px-4 py-2"
+          className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-forest bg-deep px-4 py-2"
         >
           <NavLinks onNavigate={() => setIsOpen(false)} />
+          {categories.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2 border-t border-forest/60 pt-3 pb-2">
+              {categories.map((category) => (
+                <li key={category}>
+                  <Link
+                    href={`/products?category=${encodeURIComponent(category)}`}
+                    onClick={() => setIsOpen(false)}
+                    className="block rounded-full border border-forest px-4 py-1.5 text-sm"
+                  >
+                    {category}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </nav>
       )}
     </div>
