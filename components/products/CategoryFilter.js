@@ -16,8 +16,8 @@ export default function CategoryFilter({ categories, selected, onSelect }) {
             onClick={() => onSelect(category)}
             className={`rounded-full border px-5 py-2 transition ${
               isSelected
-                ? "border-brass bg-brass font-bold text-deep"
-                : "border-forest hover:bg-forest hover:text-cream"
+                ? "border-gold bg-burgundy font-bold text-cream"
+                : "border-chocolate hover:bg-chocolate hover:text-cream"
             }`}
           >
             {category}

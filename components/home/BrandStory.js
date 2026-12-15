@@ -7,7 +7,7 @@ export default function BrandStory() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-14">
       {STORY_IMAGE ? (
-        <div className="relative mb-10 aspect-[21/9] overflow-hidden rounded-2xl bg-forest/10">
+        <div className="relative mb-10 aspect-[21/9] overflow-hidden rounded-2xl bg-beige">
           <Image
             src={STORY_IMAGE}
             alt={SITE_NAME}
@@ -18,16 +18,16 @@ export default function BrandStory() {
         </div>
       ) : null}
       <div className="max-w-2xl">
-        <p className="text-sm font-bold text-brass-ink">عن {SITE_NAME}</p>
+        <p className="text-sm font-bold text-burgundy">عن {SITE_NAME}</p>
         <h2 className="mt-2 text-2xl font-bold md:text-3xl">{SITE_TAGLINE}</h2>
         {/* TODO(brand): replace with the real brand story: who picks the perfumes and how. */}
-        <p className="mt-4 leading-loose text-deep/80">
+        <p className="mt-4 leading-loose text-burgundy/85">
           الطلب كله بيتم عبر واتساب: تختار العطر والحجم، بنأكد معاك التفاصيل، وبعدها بنشحن
           الطلب.
         </p>
         <Link
           href="/about"
-          className="mt-6 inline-block font-bold underline decoration-brass decoration-2 underline-offset-8"
+          className="mt-6 inline-block font-bold underline decoration-gold decoration-2 underline-offset-8"
         >
           اقرأ عننا
         </Link>

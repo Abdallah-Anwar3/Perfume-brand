@@ -18,7 +18,7 @@ export default function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="تواصل معنا على واتساب"
       onClick={() => trackWhatsAppClick("floating")}
-      className="fixed bottom-5 left-5 z-30 flex size-14 items-center justify-center rounded-full bg-brass text-deep shadow-lg transition hover:scale-105"
+      className="fixed bottom-5 left-5 z-30 flex size-14 items-center justify-center rounded-full border border-gold bg-burgundy text-cream shadow-lg transition hover:scale-105 hover:bg-chocolate"
     >
       <MessageCircle className="size-7" aria-hidden="true" />
     </a>

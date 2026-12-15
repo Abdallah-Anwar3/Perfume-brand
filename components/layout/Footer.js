@@ -2,6 +2,7 @@ import Link from "next/link";
 import SocialLinks from "@/components/layout/SocialLinks";
 import {
   COMMERCIAL_REGISTRY,
+  DEVELOPER_LINKEDIN_URL,
   DEVELOPER_NAME,
   PORTFOLIO_URL,
   RESPONSE_HOURS,
@@ -30,7 +31,7 @@ export default function Footer() {
   ].filter(Boolean);
 
   return (
-    <footer className="bg-deep px-4 pb-24 pt-12 text-cream">
+    <footer className="bg-burgundy px-4 pb-24 pt-12 text-cream">
       <div
         className={`mx-auto grid max-w-6xl gap-10 ${
           trustPoints.length > 0 || legal.length > 0 ? "md:grid-cols-4" : "md:grid-cols-3"
@@ -39,7 +40,7 @@ export default function Footer() {
         <div>
           <p className="font-heading text-xl font-bold">{SITE_NAME}</p>
           {/* TODO(brand): one line about the brand. */}
-          <p className="mt-3 text-sm leading-relaxed text-cream/70">
+          <p className="mt-3 text-sm leading-relaxed text-cream/80">
             عطور مختارة، والطلب عبر واتساب.
           </p>
           <div className="mt-4">
@@ -52,7 +53,7 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-cream/80">
             {PAGE_LINKS.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href} className="transition hover:text-brass">
+                <Link href={href} className="transition hover:text-cream hover:underline">
                   {label}
                 </Link>
               </li>
@@ -68,7 +69,7 @@ export default function Footer() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition hover:text-brass"
+                className="transition hover:text-cream hover:underline"
               >
                 واتساب {formatWhatsAppDisplay()}
               </a>
@@ -80,7 +81,7 @@ export default function Footer() {
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-brass"
+                  className="transition hover:text-cream hover:underline"
                 >
                   صفحتنا على فيسبوك
                 </a>
@@ -95,13 +96,13 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-cream/80">
               {trustPoints.map(({ key, Icon, label }) => (
                 <li key={key} className="flex items-start gap-2">
-                  <Icon className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden="true" />
+                  <Icon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>{label}</span>
                 </li>
               ))}
             </ul>
             {legal.length > 0 && (
-              <ul className="mt-3 space-y-1 text-xs text-cream/60">
+              <ul className="mt-3 space-y-1 text-xs text-cream/80">
                 {legal.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -111,15 +112,25 @@ export default function Footer() {
         )}
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-forest pt-6 text-center text-sm text-cream/70 md:flex-row md:items-center md:justify-between">
-        <p>
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-chocolate pt-6 text-center text-sm text-cream/80 md:flex-row md:items-center md:justify-between">
+        <p className="flex items-center justify-center gap-3">
           <a
             href={PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition hover:text-brass"
+            className="transition hover:text-cream hover:underline"
           >
             تصميم وتطوير {DEVELOPER_NAME}
+          </a>
+          <a
+            href={DEVELOPER_LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`لينكدإن ${DEVELOPER_NAME}`}
+            dir="ltr"
+            className="transition hover:text-cream hover:underline"
+          >
+            LinkedIn
           </a>
         </p>
         <p>

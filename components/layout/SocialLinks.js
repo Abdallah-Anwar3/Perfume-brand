@@ -11,7 +11,7 @@ export default function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={label}
             title={label}
-            className="flex size-11 items-center justify-center rounded-full bg-forest text-brass transition hover:bg-brass hover:text-deep"
+            className="flex size-11 items-center justify-center rounded-full bg-chocolate text-gold transition hover:bg-gold hover:text-burgundy"
           >
             <Icon className="size-5" aria-hidden="true" />
           </a>

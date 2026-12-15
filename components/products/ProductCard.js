@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import DiscountBadge from "@/components/ui/DiscountBadge";
+import NoImagePanel from "@/components/products/NoImagePanel";
 import PriceTag from "@/components/ui/PriceTag";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { getDefaultVariant, getVariants } from "@/lib/products";
@@ -11,20 +12,26 @@ export default function ProductCard({ product }) {
   const { slug, name, images } = product;
   const variant = getDefaultVariant(product);
   const variantCount = getVariants(product).length;
-  const image = images?.[0] ?? { full: "/hero.webp", thumb: "/hero.webp" };
+  const image = images?.[0];
+  const sizeLabel = Number.isFinite(variant?.ml) ? `${variant.ml} مل` : "";
+  const moreSizes = variantCount > 1 ? ` · + ${variantCount - 1} أحجام` : "";
   const facebookUrl = getFacebookPageUrl();
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl bg-white p-3">
+    <article className="group flex h-full flex-col rounded-2xl bg-beige p-3">
       <Link href={`/products/${slug}`} className="block">
-        <div className="relative aspect-square overflow-hidden rounded-xl bg-cream">
-          <Image
-            src={image.thumb}
-            alt={name}
-            fill
-            sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 45vw"
-            className="object-cover transition duration-300 group-hover:scale-105"
-          />
+        <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
+          {image ? (
+            <Image
+              src={image.thumb}
+              alt={name}
+              fill
+              sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 45vw"
+              className="object-cover transition duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <NoImagePanel name={name} />
+          )}
           {variant && (
             <DiscountBadge
               price={variant.price}
@@ -40,9 +47,12 @@ export default function ProductCard({ product }) {
         {variant ? (
           <>
             <PriceTag price={variant.price} oldPrice={variant.oldPrice} />
-            <p className="mt-1 text-xs text-deep/60">
-              {variant.ml} مل{variantCount > 1 ? ` · + ${variantCount - 1} أحجام` : ""}
-            </p>
+            {(sizeLabel || moreSizes) && (
+              <p className="mt-1 text-xs text-burgundy/85">
+                {sizeLabel}
+                {moreSizes}
+              </p>
+            )}
             <WhatsAppButton
               message={buildProductMessage(product, variant)}
               source={`card:${slug}`}
@@ -55,14 +65,14 @@ export default function ProductCard({ product }) {
             </WhatsAppButton>
           </>
         ) : (
-          <p className="font-bold text-brass-ink">السعر عند الطلب</p>
+          <p className="font-bold text-burgundy">السعر عند الطلب</p>
         )}
         {facebookUrl && (
           <a
             href={facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 text-center text-xs text-deep/60 underline decoration-brass underline-offset-4"
+            className="mt-2 text-center text-xs text-burgundy/85 underline decoration-gold underline-offset-4"
           >
             أو على فيسبوك
           </a>

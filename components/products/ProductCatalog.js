@@ -73,17 +73,17 @@ export default function ProductCatalog({ products, categories, initialCategory }
             value={query}
             onChange={(event) => update(() => setQuery(event.target.value))}
             placeholder="ابحث باسم العطر أو النوتة"
-            className="w-full rounded-full border border-forest/30 bg-white px-5 py-2.5 text-base"
+            className="w-full rounded-full border border-chocolate/30 bg-white px-5 py-2.5 text-base"
           />
         </label>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-deep/60">{visible.length} منتج</span>
+          <span className="text-sm text-burgundy/85">{visible.length} منتج</span>
           <label>
             <span className="sr-only">ترتيب المنتجات</span>
             <select
               value={sort}
               onChange={(event) => update(() => setSort(event.target.value))}
-              className="rounded-full border border-forest/30 bg-white px-4 py-2.5 text-sm"
+              className="rounded-full border border-chocolate/30 bg-white px-4 py-2.5 text-sm"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -107,7 +107,7 @@ export default function ProductCatalog({ products, categories, initialCategory }
               <button
                 type="button"
                 onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-                className="rounded-full border border-forest px-6 py-2.5 font-bold transition hover:bg-forest hover:text-cream"
+                className="rounded-full border border-chocolate px-6 py-2.5 font-bold transition hover:bg-chocolate hover:text-cream"
               >
                 عرض المزيد
               </button>

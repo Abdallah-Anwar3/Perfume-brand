@@ -63,7 +63,7 @@ export default function FaqPage() {
         {faqs.map((item) => (
           <details
             key={item.question}
-            className="rounded-xl border border-forest/20 bg-white/40 p-4"
+            className="rounded-xl border border-chocolate/20 bg-beige p-4"
           >
             <summary className="cursor-pointer font-bold">{item.question}</summary>
             <div className="mt-3 leading-loose">

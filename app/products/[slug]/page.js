@@ -19,18 +19,18 @@ export async function generateMetadata({ params }) {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  const image = product.images?.[0]?.full ?? "/hero.webp";
+  const image = product.images?.[0]?.full;
 
   return {
     title: product.name,
-    description: product.description,
+    description: product.description || undefined,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: "website",
       title: product.name,
-      description: product.description,
+      description: product.description || undefined,
       url: `/products/${product.slug}`,
-      images: [{ url: image, alt: product.name }],
+      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
     },
   };
 }
@@ -46,13 +46,13 @@ export default async function ProductPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name,
-    description,
+    description: description || undefined,
     category,
     image: (images ?? []).map((image) => `${SITE_URL}${image.full}`),
     brand: { "@type": "Brand", name: SITE_NAME },
     offers: (product.sizes ?? []).map((variant) => ({
       "@type": "Offer",
-      name: `${variant.ml} مل`,
+      ...(Number.isFinite(variant.ml) ? { name: `${variant.ml} مل` } : {}),
       price: variant.price,
       priceCurrency: "EGP",
       availability: variant.inStock
@@ -66,21 +66,21 @@ export default async function ProductPage({ params }) {
     <>
       <nav
         aria-label="مسار التنقل"
-        className="mx-auto max-w-6xl px-4 pt-6 text-sm text-deep/60"
+        className="mx-auto max-w-6xl px-4 pt-6 text-sm text-burgundy/85"
       >
-        <Link href="/" className="transition hover:text-brass-ink">
+        <Link href="/" className="transition hover:text-burgundy">
           الرئيسية
         </Link>
         <span aria-hidden="true" className="px-2">
           /
         </span>
-        <Link href="/products" className="transition hover:text-brass-ink">
+        <Link href="/products" className="transition hover:text-burgundy">
           المنتجات
         </Link>
         <span aria-hidden="true" className="px-2">
           /
         </span>
-        <span className="text-deep">{name}</span>
+        <span className="text-burgundy">{name}</span>
       </nav>
       <article className="mx-auto grid max-w-6xl gap-8 px-4 py-6 pb-28 md:grid-cols-2 md:pb-10">
       <script
@@ -92,11 +92,13 @@ export default async function ProductPage({ params }) {
       <ProductGallery key={slug} images={images} name={name} />
       <div>
         <h1 className="mb-2 text-3xl font-bold">{name}</h1>
-        {category && <p className="mb-4 text-sm text-deep/70">{category}</p>}
+        {category && <p className="mb-4 text-sm text-burgundy/85">{category}</p>}
         <ProductPurchase product={product} />
-        <p className="my-6 text-lg leading-loose">{description}</p>
+        {description ? (
+          <p className="my-6 whitespace-pre-line text-lg leading-loose">{description}</p>
+        ) : null}
         {(concentration || notes) && (
-          <dl className="grid gap-3 border-t border-forest/20 pt-6 text-lg">
+          <dl className="grid gap-3 border-t border-chocolate/20 pt-6 text-lg">
             {concentration && (
               <div className="flex gap-3">
                 <dt className="font-bold">التركيز</dt>

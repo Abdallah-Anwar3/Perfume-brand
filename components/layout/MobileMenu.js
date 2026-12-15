@@ -40,24 +40,24 @@ export default function MobileMenu({ categories = [] }) {
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         aria-label={isOpen ? "إغلاق القائمة" : "فتح القائمة"}
-        className="-mr-2 flex size-11 items-center justify-center text-brass"
+        className="-mr-2 flex size-11 items-center justify-center text-gold"
       >
         <Icon className="size-6" aria-hidden="true" />
       </button>
       {isOpen && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-forest bg-deep px-4 py-2"
+          className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-chocolate bg-burgundy px-4 py-2"
         >
           <NavLinks onNavigate={() => setIsOpen(false)} />
           {categories.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-2 border-t border-forest/60 pt-3 pb-2">
+            <ul className="mt-2 flex flex-wrap gap-2 border-t border-chocolate/60 pt-3 pb-2">
               {categories.map((category) => (
                 <li key={category}>
                   <Link
                     href={`/products?category=${encodeURIComponent(category)}`}
                     onClick={() => setIsOpen(false)}
-                    className="block rounded-full border border-forest px-4 py-1.5 text-sm"
+                    className="block rounded-full border border-gold/60 px-4 py-1.5 text-sm text-beige"
                   >
                     {category}
                   </Link>

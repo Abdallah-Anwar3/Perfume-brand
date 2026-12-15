@@ -20,7 +20,7 @@ export default function ProductPurchase({ product }) {
 
   if (!variant) {
     return (
-      <p className="font-bold text-brass-ink">السعر عند الطلب — راسلنا على واتساب.</p>
+      <p className="font-bold text-burgundy">السعر عند الطلب — راسلنا على واتساب.</p>
     );
   }
 
@@ -51,8 +51,8 @@ export default function ProductPurchase({ product }) {
                   disabled={!item.inStock}
                   className={`rounded-full border px-5 py-2.5 transition disabled:cursor-not-allowed disabled:opacity-40 ${
                     isSelected
-                      ? "border-brass bg-brass font-bold text-deep"
-                      : "border-forest hover:bg-forest hover:text-cream"
+                      ? "border-gold bg-burgundy font-bold text-cream"
+                      : "border-chocolate hover:bg-chocolate hover:text-cream"
                   }`}
                 >
                   {item.ml} مل{!item.inStock && " — غير متوفر"}
@@ -65,7 +65,7 @@ export default function ProductPurchase({ product }) {
 
       <div className="mt-6 flex items-center gap-3">
         <p className="font-bold">الكمية</p>
-        <div className="flex items-center rounded-full border border-forest/30 bg-white">
+        <div className="flex items-center rounded-full border border-chocolate/30 bg-white">
           <button
             type="button"
             onClick={() => setQuantity((value) => Math.max(1, value - 1))}
@@ -102,7 +102,7 @@ export default function ProductPurchase({ product }) {
             href={facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-brass underline-offset-4"
+            className="underline decoration-gold underline-offset-4"
           >
             أو اطلب من صفحتنا على فيسبوك
           </a>
@@ -110,19 +110,19 @@ export default function ProductPurchase({ product }) {
       )}
 
       {trustPoints.length > 0 && (
-        <ul className="mt-5 space-y-2 border-t border-forest/20 pt-5 text-sm text-deep/75">
+        <ul className="mt-5 space-y-2 border-t border-chocolate/20 pt-5 text-sm text-burgundy/85">
           {trustPoints.map(({ key, Icon, label }) => (
             <li key={key} className="flex items-start gap-2">
-              <Icon className="mt-0.5 size-4 shrink-0 text-brass-ink" aria-hidden="true" />
+              <Icon className="mt-0.5 size-4 shrink-0 text-burgundy" aria-hidden="true" />
               <span>{label}</span>
             </li>
           ))}
         </ul>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest/20 bg-cream/95 px-4 py-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-chocolate/20 bg-cream/95 px-4 py-3 backdrop-blur md:hidden">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-bold text-brass-ink">{formatPrice(variant.price)}</span>
+          <span className="font-bold text-burgundy">{formatPrice(variant.price)}</span>
           <WhatsAppButton
             message={message}
             source={`product-sticky:${product.slug}`}

@@ -2,11 +2,20 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import NoImagePanel from "@/components/products/NoImagePanel";
 
 export default function ProductGallery({ images, name }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const safeImages = images?.length ? images : [{ full: "/hero.webp", thumb: "/hero.webp" }];
+  const safeImages = images ?? [];
+
+  if (safeImages.length === 0) {
+    return (
+      <div className="aspect-square overflow-hidden rounded-2xl">
+        <NoImagePanel name={name} />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -41,7 +50,7 @@ export default function ProductGallery({ images, name }) {
                 aria-label={`عرض الصورة ${index + 1}`}
                 aria-pressed={index === activeIndex}
                 className={`block size-20 overflow-hidden rounded-lg border-2 ${
-                  index === activeIndex ? "border-brass" : "border-transparent"
+                  index === activeIndex ? "border-burgundy" : "border-transparent"
                 }`}
               >
                 <Image

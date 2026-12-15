@@ -9,9 +9,9 @@ export default function ContactChannels() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center gap-3 rounded-xl bg-deep p-6 text-cream transition hover:bg-forest"
+            className="flex flex-col items-center gap-3 rounded-xl bg-burgundy p-6 text-cream transition hover:bg-chocolate"
           >
-            <Icon className="size-8 text-brass" aria-hidden="true" />
+            <Icon className="size-8 text-gold" aria-hidden="true" />
             <span className="font-bold">{label}</span>
           </a>
         </li>

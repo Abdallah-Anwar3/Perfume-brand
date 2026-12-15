@@ -10,7 +10,7 @@ export default function FeaturedProducts({ products }) {
       <p className="mt-10 text-center">
         <Link
           href="/products"
-          className="font-bold underline decoration-brass decoration-2 underline-offset-8"
+          className="font-bold underline decoration-gold decoration-2 underline-offset-8"
         >
           عرض كل المنتجات
         </Link>

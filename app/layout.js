@@ -25,13 +25,13 @@ const tajawal = Tajawal({
   display: "swap",
 });
 
-const shareTitle = `${SITE_NAME} | ${SITE_TAGLINE}`;
+const TAB_TITLE = "أثر العود | ATHAR AL OUD";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: shareTitle,
-    template: `%s | ${SITE_NAME}`,
+    default: TAB_TITLE,
+    template: "%s | أثر العود",
   },
   description: SITE_TAGLINE,
   applicationName: SITE_NAME,
@@ -40,25 +40,30 @@ export const metadata = {
     type: "website",
     locale: "ar_EG",
     siteName: SITE_NAME,
-    title: shareTitle,
+    title: TAB_TITLE,
     description: SITE_TAGLINE,
     url: "/",
-    // TODO(brand): replace with a dedicated 1200x630 branded image at /og.png
-    images: [{ url: "/hero.webp", width: 1200, height: 1500, alt: SITE_NAME }],
+    images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: shareTitle,
+    title: TAB_TITLE,
     description: SITE_TAGLINE,
-    images: ["/hero.webp"],
+    images: ["/brand/og.png"],
   },
-  // TODO(brand): add a 180x180 PNG apple-touch-icon; iOS ignores SVG icons
-  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/brand/icon-192.png",
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: { index: true, follow: true },
 };
 
 export const viewport = {
-  themeColor: "#0F2E2A",
+  themeColor: "#722F37",
 };
 
 const organisationJsonLd = {
@@ -66,8 +71,8 @@ const organisationJsonLd = {
   "@type": "Organization",
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/icon.svg`,
-  sameAs: [FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL],
+  logo: `${SITE_URL}/brand/icon-512.png`,
+  sameAs: [FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL].filter(Boolean),
 };
 
 export default function RootLayout({ children }) {
@@ -82,7 +87,7 @@ export default function RootLayout({ children }) {
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brass focus:px-5 focus:py-3 focus:font-bold focus:text-deep"
+          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-gold focus:bg-burgundy focus:px-5 focus:py-3 focus:font-bold focus:text-cream"
         >
           تخطَّ إلى المحتوى
         </a>

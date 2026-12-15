@@ -12,14 +12,14 @@ export default async function ProductsPage({ searchParams }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <nav aria-label="مسار التنقل" className="mb-6 text-sm text-deep/60">
-        <Link href="/" className="transition hover:text-brass-ink">
+      <nav aria-label="مسار التنقل" className="mb-6 text-sm text-burgundy/85">
+        <Link href="/" className="transition hover:text-burgundy">
           الرئيسية
         </Link>
         <span aria-hidden="true" className="px-2">
           /
         </span>
-        <span className="text-deep">المنتجات</span>
+        <span className="text-burgundy">المنتجات</span>
       </nav>
       <h1 className="mb-8 text-center text-3xl font-bold">المنتجات</h1>
       <ProductCatalog

@@ -13,7 +13,7 @@ export default function Hero() {
   const title = slide?.title ?? SITE_TAGLINE;
 
   return (
-    <section className="bg-deep text-cream">
+    <section className="bg-burgundy text-cream">
       <div className="relative mx-auto aspect-[4/5] w-full max-w-[1440px] overflow-hidden md:aspect-[16/9]">
         {slide?.image ? (
           <>
@@ -37,10 +37,10 @@ export default function Hero() {
                 className="object-cover md:hidden"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-transparent" />
           </>
         ) : (
-          <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_0%,var(--color-forest)_0%,var(--color-deep)_65%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_0%,var(--color-chocolate)_0%,var(--color-burgundy)_65%)]" />
         )}
 
         <div className="relative z-10 flex h-full max-w-xl flex-col justify-end gap-4 p-6 md:p-12">
@@ -51,12 +51,12 @@ export default function Hero() {
           {slide?.href ? (
             <Link
               href={slide.href}
-              className="inline-flex w-fit items-center justify-center rounded-full bg-brass px-7 py-3 font-bold text-deep transition hover:brightness-110"
+              className="inline-flex w-fit items-center justify-center rounded-full border border-gold bg-cream px-7 py-3 font-bold text-burgundy transition hover:bg-beige"
             >
               {slide.ctaLabel ?? "اكتشف المجموعة"}
             </Link>
           ) : (
-            <WhatsAppButton source="hero" className="w-fit">
+            <WhatsAppButton source="hero" tone="light" className="w-fit">
               اطلب على واتساب
             </WhatsAppButton>
           )}
@@ -72,7 +72,7 @@ export default function Hero() {
                   aria-label={`الشريحة ${index + 1}`}
                   aria-pressed={index === activeIndex}
                   className={`size-2.5 rounded-full transition ${
-                    index === activeIndex ? "bg-brass" : "bg-cream/50 hover:bg-cream"
+                    index === activeIndex ? "bg-gold" : "bg-cream/50 hover:bg-cream"
                   }`}
                 />
               </li>

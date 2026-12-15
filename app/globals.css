@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-deep: #0F2E2A;
-  --color-forest: #1C4A42;
-  --color-brass: #C6A15B;
-  --color-brass-ink: #7A5C28; /* 5.39:1 on cream; brass is only 2.11:1, so brass stays for backgrounds and icons and brass-ink is for text on cream */
-  --color-cream: #F2EFE6;
+  --color-burgundy: #722F37;
+  --color-chocolate: #3A2621;
+  --color-gold: #D4AF37;
+  --color-beige: #E8DCC6;
+  --color-cream: #F2E7D3;
 }
+
+/* Contrast (WCAG 2.1): burgundy on cream 7.88, burgundy on beige 7.11, gold on burgundy 4.59,
+   gold on cream 1.72. So gold is for icons, thin lines and backgrounds, never for text on cream. */
 
 @theme inline {
   --font-heading: var(--font-cairo), sans-serif;
@@ -17,7 +20,7 @@
   /* One type scale for the whole site. No letter-spacing on Arabic. */
   body {
     background-color: var(--color-cream);
-    color: var(--color-deep);
+    color: var(--color-burgundy);
     font-family: var(--font-body);
     font-size: 1rem; /* 16px */
     line-height: 1.9;
@@ -49,8 +52,10 @@
     line-height: 1.6;
   }
 
+  /* Visible on cream and on burgundy: a cream ring with a burgundy halo. */
   :focus-visible {
-    outline: 2px solid var(--color-brass-ink);
+    outline: 2px solid var(--color-burgundy);
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-cream);
   }
 }
