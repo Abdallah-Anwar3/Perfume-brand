@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #0F2E2A;
+  --color-forest: #1C4A42;
+  --color-brass: #C6A15B;
+  --color-cream: #F2EFE6;
+}
+
+@theme inline {
+  --font-heading: var(--font-cairo), sans-serif;
+  --font-body: var(--font-tajawal), sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-deep);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,20 @@
+import Link from "next/link";
+import ProductGrid from "@/components/products/ProductGrid";
+import SectionHeading from "@/components/ui/SectionHeading";
+
+export default function FeaturedProducts({ products }) {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-14">
+      <SectionHeading>منتجاتنا</SectionHeading>
+      <ProductGrid products={products} />
+      <p className="mt-10 text-center">
+        <Link
+          href="/products"
+          className="font-bold underline decoration-brass decoration-2 underline-offset-8"
+        >
+          عرض كل المنتجات
+        </Link>
+      </p>
+    </section>
+  );
+}
