@@ -3,6 +3,7 @@ import { getAllProducts, getCategories } from "@/lib/products";
 
 export const metadata = {
   title: "المنتجات",
+  alternates: { canonical: "/products" },
 };
 
 export default function ProductsPage() {

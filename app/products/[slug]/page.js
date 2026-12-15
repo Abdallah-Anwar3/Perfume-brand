@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/products/ProductGallery";
-import DiscountBadge from "@/components/ui/DiscountBadge";
-import PriceTag from "@/components/ui/PriceTag";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import { getAllProducts, getProductBySlug } from "@/lib/products";
-import { buildProductMessage } from "@/lib/whatsapp";
+import ProductPurchase from "@/components/products/ProductPurchase";
+import {
+  getAllProducts,
+  getConcentrationLabel,
+  getProductBySlug,
+} from "@/lib/products";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllProducts().map(({ slug }) => ({ slug }));
@@ -15,7 +17,20 @@ export async function generateMetadata({ params }) {
   const product = getProductBySlug(slug);
   if (!product) return {};
 
-  return { title: product.name, description: product.description };
+  const image = product.images?.[0]?.full ?? "/hero.webp";
+
+  return {
+    title: product.name,
+    description: product.description,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      type: "website",
+      title: product.name,
+      description: product.description,
+      url: `/products/${product.slug}`,
+      images: [{ url: image, alt: product.name }],
+    },
+  };
 }
 
 export default async function ProductPage({ params }) {
@@ -23,22 +38,70 @@ export default async function ProductPage({ params }) {
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const { name, price, oldPrice, description, images } = product;
+  const { name, description, images, concentration, notes, category } = product;
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    category,
+    image: (images ?? []).map((image) => `${SITE_URL}${image.full}`),
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers: (product.sizes ?? []).map((variant) => ({
+      "@type": "Offer",
+      name: `${variant.ml} مل`,
+      price: variant.price,
+      priceCurrency: "EGP",
+      availability: variant.inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      url: `${SITE_URL}/products/${product.slug}`,
+    })),
+  };
 
   return (
     <article className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <ProductGallery key={slug} images={images} name={name} />
       <div>
-        <h1 className="mb-4 text-3xl font-bold">{name}</h1>
-        <PriceTag price={price} oldPrice={oldPrice} size="lg" />
-        <DiscountBadge price={price} oldPrice={oldPrice} className="mt-3" />
+        <h1 className="mb-2 text-3xl font-bold">{name}</h1>
+        {category && <p className="mb-4 text-sm text-deep/70">{category}</p>}
+        <ProductPurchase product={product} />
         <p className="my-6 text-lg leading-loose">{description}</p>
-        <WhatsAppButton
-          message={buildProductMessage(product)}
-          className="w-full sm:w-auto"
-        >
-          اطلب على واتساب
-        </WhatsAppButton>
+        {(concentration || notes) && (
+          <dl className="grid gap-3 border-t border-forest/20 pt-6 text-lg">
+            {concentration && (
+              <div className="flex gap-3">
+                <dt className="font-bold">التركيز</dt>
+                <dd>{getConcentrationLabel(concentration)}</dd>
+              </div>
+            )}
+            {notes?.top?.length ? (
+              <div className="flex gap-3">
+                <dt className="font-bold">النوتات العليا</dt>
+                <dd>{notes.top.join("، ")}</dd>
+              </div>
+            ) : null}
+            {notes?.heart?.length ? (
+              <div className="flex gap-3">
+                <dt className="font-bold">نوتات القلب</dt>
+                <dd>{notes.heart.join("، ")}</dd>
+              </div>
+            ) : null}
+            {notes?.base?.length ? (
+              <div className="flex gap-3">
+                <dt className="font-bold">النوتات الأساسية</dt>
+                <dd>{notes.base.join("، ")}</dd>
+              </div>
+            ) : null}
+          </dl>
+        )}
       </div>
     </article>
   );

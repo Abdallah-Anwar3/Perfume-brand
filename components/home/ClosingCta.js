@@ -6,7 +6,7 @@ export default function ClosingCta() {
     <section className="px-4 py-16 text-center">
       <SectionHeading>محتار تختار إيه؟</SectionHeading>
       <p className="mb-8 text-lg">راسلنا ونساعدك توصل للعطر المناسب.</p>
-      <WhatsAppButton>تواصل معنا على واتساب</WhatsAppButton>
+      <WhatsAppButton source="closing-cta">تواصل معنا على واتساب</WhatsAppButton>
     </section>
   );
 }

@@ -5,12 +5,13 @@ import { useState } from "react";
 
 export default function ProductGallery({ images, name }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const safeImages = images?.length ? images : [{ full: "/hero.webp", thumb: "/hero.webp" }];
 
   return (
     <div>
       <div className="aspect-square overflow-hidden rounded-2xl bg-forest/10">
         <Image
-          src={images[activeIndex].full}
+          src={safeImages[activeIndex].full}
           alt={name}
           width={1200}
           height={1200}
@@ -18,9 +19,9 @@ export default function ProductGallery({ images, name }) {
           className="size-full object-cover"
         />
       </div>
-      {images.length > 1 && (
+      {safeImages.length > 1 && (
         <ul className="mt-3 flex gap-3 overflow-x-auto p-1">
-          {images.map((image, index) => (
+          {safeImages.map((image, index) => (
             <li key={image.thumb} className="shrink-0">
               <button
                 type="button"

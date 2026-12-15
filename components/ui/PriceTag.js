@@ -10,11 +10,11 @@ export default function PriceTag({ price, oldPrice, size = "sm" }) {
 
   return (
     <p className="flex flex-wrap items-baseline gap-x-3">
-      <span className={`font-bold text-brass ${SIZES[size].price}`}>
+      <span className={`font-bold text-brass-ink ${SIZES[size].price}`}>
         {formatPrice(price)}
       </span>
       {hasDiscount && (
-        <del className={`opacity-60 ${SIZES[size].old}`}>
+        <del className={`text-deep/70 ${SIZES[size].old}`}>
           {formatPrice(oldPrice)}
         </del>
       )}

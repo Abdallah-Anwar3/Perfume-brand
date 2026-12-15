@@ -4,6 +4,7 @@
   --color-deep: #0F2E2A;
   --color-forest: #1C4A42;
   --color-brass: #C6A15B;
+  --color-brass-ink: #7A5C28; /* 5.39:1 on cream; brass is only 2.11:1, so brass stays for backgrounds and icons and brass-ink is for text on cream */
   --color-cream: #F2EFE6;
 }
 
@@ -26,7 +27,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brass);
+    outline: 2px solid var(--color-brass-ink);
     outline-offset: 2px;
   }
 }

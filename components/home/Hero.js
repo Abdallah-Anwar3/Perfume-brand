@@ -13,7 +13,7 @@ export default function Hero() {
           <p className="mt-4 text-lg opacity-80">
             اختر عطرك المفضل واطلبه مباشرة عبر واتساب.
           </p>
-          <WhatsAppButton className="mt-8">اطلب على واتساب</WhatsAppButton>
+          <WhatsAppButton source="hero" className="mt-8">اطلب على واتساب</WhatsAppButton>
         </div>
         <Image
           src="/hero.webp"

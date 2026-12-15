@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/lib/navigation";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 export default function SocialLinks() {
   return (
