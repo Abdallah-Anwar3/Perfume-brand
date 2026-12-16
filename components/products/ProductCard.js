@@ -4,6 +4,7 @@ import DiscountBadge from "@/components/ui/DiscountBadge";
 import NoImagePanel from "@/components/products/NoImagePanel";
 import PriceTag from "@/components/ui/PriceTag";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import SizeLabel from "@/components/ui/SizeLabel";
 import { BLUR_PLACEHOLDER } from "@/lib/images";
 import { getCollectionBySlug } from "@/lib/collections";
 import { getDefaultVariant, getVariants } from "@/lib/products";
@@ -59,7 +60,7 @@ export default function ProductCard({ product }) {
             <PriceTag price={variant.price} oldPrice={variant.oldPrice} />
             {(sizeLabel || moreSizes) && (
               <p className="mt-1 text-xs text-burgundy/85">
-                {sizeLabel}
+                <SizeLabel label={sizeLabel} />
                 {moreSizes}
               </p>
             )}

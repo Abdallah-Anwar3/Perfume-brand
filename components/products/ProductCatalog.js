@@ -79,7 +79,7 @@ export default function ProductCatalog({
         <div
           role="group"
           aria-label="تصفية حسب العائلة العطرية"
-          className="-mt-4 mb-8 flex flex-wrap justify-center gap-2"
+          className="mb-8 flex flex-wrap justify-center gap-2"
         >
           {[ALL, ...families].map((item) => {
             const isSelected = item === family;

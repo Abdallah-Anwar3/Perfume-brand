@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const { name, description, images, concentration, notes, category } = product;
+  const { name, description, images, concentration, notes } = product;
   const hasNotes = Boolean(concentration || NOTE_ROWS.some(({ key }) => notes?.[key]?.length));
 
   const productJsonLd = {
@@ -57,7 +57,6 @@ export default async function ProductPage({ params }) {
     name: product.nameEn || name,
     ...(product.nameEn ? { alternateName: name } : {}),
     description: description || undefined,
-    category,
     image: (images ?? []).map((image) => `${SITE_URL}${image.full}`),
     brand: { "@type": "Brand", name: SITE_NAME },
     offers: (product.sizes ?? []).map((variant) => ({
@@ -104,7 +103,6 @@ export default async function ProductPage({ params }) {
       </div>
       <div className="min-w-0 md:sticky md:top-24 md:col-start-2 md:row-span-2 md:row-start-1 md:self-start">
         <h1 className="mb-2 text-3xl font-bold">{name}</h1>
-        {category && <p className="mb-4 text-sm text-burgundy/85">{category}</p>}
         <ProductPurchase product={product} />
       </div>
       <div data-reveal className="min-w-0 md:col-start-1">

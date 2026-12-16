@@ -1,4 +1,6 @@
 export default function CategoryFilter({ categories, selected, onSelect }) {
+  if (categories.length <= 1) return null;
+
   return (
     <div
       role="group"

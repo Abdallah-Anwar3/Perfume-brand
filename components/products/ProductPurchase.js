@@ -1,6 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import SizeLabel from "@/components/ui/SizeLabel";
 import { useState } from "react";
 import DiscountBadge from "@/components/ui/DiscountBadge";
 import PriceTag from "@/components/ui/PriceTag";
@@ -38,7 +39,7 @@ export default function ProductPurchase({ product }) {
       {variants.length === 1 && variant.label && (
         <p className="mt-4">
           <span className="font-bold">الحجم: </span>
-          {variant.label}
+          <SizeLabel label={variant.label} />
         </p>
       )}
 
@@ -62,7 +63,7 @@ export default function ProductPurchase({ product }) {
                       : "border-chocolate hover:bg-chocolate hover:text-cream"
                   }`}
                 >
-                  {item.label ?? `${item.ml} مل`}{!item.inStock && " — غير متوفر"}
+                  <SizeLabel label={item.label ?? `${item.ml} مل`} />{!item.inStock && " — غير متوفر"}
                 </button>
               );
             })}
