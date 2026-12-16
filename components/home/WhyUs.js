@@ -21,7 +21,7 @@ const POINTS = [
 
 export default function WhyUs() {
   return (
-    <section className="border-y border-chocolate/15 px-4 py-14">
+    <section data-reveal className="border-y border-chocolate/15 px-4 py-14">
       <SectionHeading>لماذا نحن</SectionHeading>
       <ul className="mx-auto grid max-w-5xl gap-8 text-center md:grid-cols-3">
         {POINTS.map(({ Icon, title, text }) => (

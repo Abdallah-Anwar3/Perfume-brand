@@ -4,7 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function FeaturedProducts({ products }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14">
+    <section data-reveal className="mx-auto max-w-6xl px-4 py-14">
       <SectionHeading>منتجاتنا</SectionHeading>
       <ProductGrid products={products} />
       <p className="mt-10 text-center">

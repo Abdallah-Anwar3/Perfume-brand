@@ -4,6 +4,7 @@ import DiscountBadge from "@/components/ui/DiscountBadge";
 import NoImagePanel from "@/components/products/NoImagePanel";
 import PriceTag from "@/components/ui/PriceTag";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { BLUR_PLACEHOLDER } from "@/lib/images";
 import { getCollectionBySlug } from "@/lib/collections";
 import { getDefaultVariant, getVariants } from "@/lib/products";
 import { getFacebookPageUrl } from "@/lib/site";
@@ -14,13 +15,13 @@ export default function ProductCard({ product }) {
   const variant = getDefaultVariant(product);
   const variantCount = getVariants(product).length;
   const image = images?.[0];
-  const sizeLabel = Number.isFinite(variant?.ml) ? `${variant.ml} مل` : "";
+  const sizeLabel = variant?.label ?? (Number.isFinite(variant?.ml) ? `${variant.ml} مل` : "");
   const moreSizes = variantCount > 1 ? ` · + ${variantCount - 1} أحجام` : "";
   const facebookUrl = getFacebookPageUrl();
   const collection = getCollectionBySlug(product.collection);
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl bg-beige p-3">
+    <article className="group flex h-full flex-col rounded-2xl bg-beige p-3 shadow-sm transition duration-300 hover:-translate-y-[3px] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Link href={`/products/${slug}`} className="block">
         <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
           {image ? (
@@ -28,8 +29,10 @@ export default function ProductCard({ product }) {
               src={image.thumb}
               alt={name}
               fill
+              placeholder="blur"
+              blurDataURL={BLUR_PLACEHOLDER}
               sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 45vw"
-              className="object-cover transition duration-300 group-hover:scale-105"
+              className="object-cover transition duration-300 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           ) : (
             <NoImagePanel name={name} />

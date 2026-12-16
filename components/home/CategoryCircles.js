@@ -7,7 +7,7 @@ export default function CategoryCircles({ categories }) {
   if (!categories.length) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
+    <section data-reveal className="mx-auto max-w-6xl px-4 py-10">
       <ul className="flex gap-5 overflow-x-auto pb-2 sm:justify-center">
         {categories.map((category) => {
           const image = CATEGORY_IMAGES[category];

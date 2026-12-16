@@ -8,7 +8,7 @@ export default function Bundles() {
   if (!BUNDLES.length) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14">
+    <section data-reveal className="mx-auto max-w-6xl px-4 py-14">
       <SectionHeading>باقات</SectionHeading>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {BUNDLES.map((bundle) => {

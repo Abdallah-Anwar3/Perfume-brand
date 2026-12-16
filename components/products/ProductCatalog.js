@@ -133,9 +133,23 @@ export default function ProductCatalog({
       </div>
 
       {visible.length === 0 ? (
-        <p className="py-16 text-center text-lg">
-          لا توجد منتجات مطابقة. جرّب كلمة أخرى أو راسلنا على واتساب.
-        </p>
+        <div className="mx-auto max-w-md rounded-2xl border border-gold bg-beige px-6 py-12 text-center">
+          <p className="text-lg font-bold">لا توجد عطور مطابقة</p>
+          <p className="mt-2">جرّب فلتر آخر أو كلمة بحث مختلفة.</p>
+          <button
+            type="button"
+            onClick={() =>
+              update(() => {
+                setSelected(ALL);
+                setFamily(ALL);
+                setQuery("");
+              })
+            }
+            className="mt-6 rounded-full border border-gold bg-burgundy px-6 py-2.5 font-bold text-cream transition hover:bg-chocolate"
+          >
+            امسح الفلتر
+          </button>
+        </div>
       ) : (
         <>
           <ProductGrid products={shown} />

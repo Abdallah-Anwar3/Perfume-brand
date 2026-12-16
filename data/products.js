@@ -1,7 +1,7 @@
-// Generated once from the owner's product sheet. Do not edit prices here.
-// slug / nameEn / collection / family come from athar-products.csv (matched by the exact Arabic name).
+// Generated from the owner's product sheet + athar-products.csv. Do not edit by hand.
+// Prices are the sheet's discounted/original prices exactly; sizes come from the CSV size_ml column.
+// For sets, ml is null and `label` carries the display text (e.g. "3 × 75 مل").
 // TODO(brand): the sheet has no category column, so every product is "عطور" until one is added.
-// TODO(brand): ml is null; the CSV size_ml column was not applied (the sets disagree: "3x75" vs 75).
 // TODO(brand): the sheet has no featured column, so the first six products are featured; review them.
 export const products = [
   {
@@ -16,7 +16,8 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
+        "ml": 200,
+        "label": "200 مل",
         "price": 2550,
         "oldPrice": 2700,
         "inStock": true
@@ -41,8 +42,9 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -66,8 +68,9 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -91,8 +94,9 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -116,8 +120,9 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -141,8 +146,9 @@ export const products = [
     "featured": true,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -166,8 +172,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -191,8 +198,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -216,8 +224,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -241,8 +250,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -266,8 +276,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -291,8 +302,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 150,
+        "label": "150 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -316,8 +328,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -341,8 +354,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -366,8 +380,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -391,8 +406,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -416,8 +432,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -441,8 +458,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -466,8 +484,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -491,8 +510,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -516,8 +536,9 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
-        "price": 1800,
+        "ml": 100,
+        "label": "100 مل",
+        "price": 1850,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -542,6 +563,7 @@ export const products = [
     "sizes": [
       {
         "ml": null,
+        "label": "3 × 75 مل",
         "price": 3000,
         "oldPrice": 3300,
         "inStock": true
@@ -571,6 +593,7 @@ export const products = [
     "sizes": [
       {
         "ml": null,
+        "label": "3 × 75 مل",
         "price": 3000,
         "oldPrice": 3300,
         "inStock": true
@@ -600,6 +623,7 @@ export const products = [
     "sizes": [
       {
         "ml": null,
+        "label": "3 × 75 مل",
         "price": 3000,
         "oldPrice": 3300,
         "inStock": true
@@ -625,7 +649,8 @@ export const products = [
     "sizes": [
       {
         "ml": null,
-        "price": 2200,
+        "label": "10 × 10 مل",
+        "price": 2500,
         "oldPrice": 3000,
         "inStock": true
       }
@@ -649,7 +674,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -674,7 +700,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -699,7 +726,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -724,7 +752,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -749,7 +778,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -774,7 +804,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -799,7 +830,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -824,7 +856,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true
@@ -849,7 +882,8 @@ export const products = [
     "featured": false,
     "sizes": [
       {
-        "ml": null,
+        "ml": 75,
+        "label": "75 مل",
         "price": 1450,
         "oldPrice": 1600,
         "inStock": true

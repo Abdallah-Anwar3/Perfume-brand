@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 export default function BrandStory() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14">
+    <section data-reveal className="mx-auto max-w-6xl px-4 py-14">
       {STORY_IMAGE ? (
         <div className="relative mb-10 aspect-[21/9] overflow-hidden rounded-2xl bg-beige">
           <Image

@@ -59,3 +59,51 @@
     box-shadow: 0 0 0 4px var(--color-cream);
   }
 }
+
+/* Section reveal. Content stays visible unless the inline script in <head> has added `.js`
+   to <html>. If hydration is slow, `.reveal-fallback` (added after 4s) shows everything.
+   Only opacity and transform animate. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 600ms ease-out var(--reveal-delay, 0ms),
+      transform 600ms ease-out var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible,
+  .js.reveal-fallback [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile drawer */
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-panel {
+    animation: drawer-in 280ms ease-out;
+  }
+
+  .drawer-backdrop {
+    animation: fade-in 280ms ease-out;
+  }
+}

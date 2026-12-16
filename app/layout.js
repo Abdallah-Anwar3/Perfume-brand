@@ -1,5 +1,6 @@
 import { Cairo, Tajawal } from "next/font/google";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import RevealObserver from "@/components/ui/RevealObserver";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import {
@@ -77,8 +78,17 @@ const organisationJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`}>
+    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${cairo.variable} ${tajawal.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('reveal-fallback')},4000);",
+          }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
+        <RevealObserver />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

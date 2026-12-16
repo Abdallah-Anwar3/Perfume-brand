@@ -8,7 +8,14 @@ import {
   getConcentrationLabel,
   getProductBySlug,
 } from "@/lib/products";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { PAYMENT_NOTE, SHIPPING_NOTE, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const SUMMARY_CLASS = "cursor-pointer font-bold";
+const NOTE_ROWS = [
+  { key: "top", label: "النوتات العليا" },
+  { key: "heart", label: "نوتات القلب" },
+  { key: "base", label: "النوتات الأساسية" },
+];
 
 export function generateStaticParams() {
   return getAllProducts().map(({ slug }) => ({ slug }));
@@ -42,6 +49,7 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const { name, description, images, concentration, notes, category } = product;
+  const hasNotes = Boolean(concentration || NOTE_ROWS.some(({ key }) => notes?.[key]?.length));
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -54,7 +62,7 @@ export default async function ProductPage({ params }) {
     brand: { "@type": "Brand", name: SITE_NAME },
     offers: (product.sizes ?? []).map((variant) => ({
       "@type": "Offer",
-      ...(Number.isFinite(variant.ml) ? { name: `${variant.ml} مل` } : {}),
+      ...(variant.label ? { name: variant.label } : {}),
       price: variant.price,
       priceCurrency: "EGP",
       availability: variant.inStock
@@ -91,42 +99,51 @@ export default async function ProductPage({ params }) {
           __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <ProductGallery key={slug} images={images} name={name} />
-      <div>
+      <div data-reveal className="min-w-0 md:col-start-1">
+        <ProductGallery key={slug} images={images} name={name} />
+      </div>
+      <div className="min-w-0 md:sticky md:top-24 md:col-start-2 md:row-span-2 md:row-start-1 md:self-start">
         <h1 className="mb-2 text-3xl font-bold">{name}</h1>
         {category && <p className="mb-4 text-sm text-burgundy/85">{category}</p>}
         <ProductPurchase product={product} />
-        {description ? (
-          <p className="my-6 whitespace-pre-line text-lg leading-loose">{description}</p>
-        ) : null}
-        {(concentration || notes) && (
-          <dl className="grid gap-3 border-t border-chocolate/20 pt-6 text-lg">
-            {concentration && (
-              <div className="flex gap-3">
-                <dt className="font-bold">التركيز</dt>
-                <dd>{getConcentrationLabel(concentration)}</dd>
-              </div>
-            )}
-            {notes?.top?.length ? (
-              <div className="flex gap-3">
-                <dt className="font-bold">النوتات العليا</dt>
-                <dd>{notes.top.join("، ")}</dd>
-              </div>
-            ) : null}
-            {notes?.heart?.length ? (
-              <div className="flex gap-3">
-                <dt className="font-bold">نوتات القلب</dt>
-                <dd>{notes.heart.join("، ")}</dd>
-              </div>
-            ) : null}
-            {notes?.base?.length ? (
-              <div className="flex gap-3">
-                <dt className="font-bold">النوتات الأساسية</dt>
-                <dd>{notes.base.join("، ")}</dd>
-              </div>
-            ) : null}
-          </dl>
-        )}
+      </div>
+      <div data-reveal className="min-w-0 md:col-start-1">
+        <div className="grid gap-3">
+          {description ? (
+            <details open className="rounded-xl border border-chocolate/20 bg-beige p-4">
+              <summary className={SUMMARY_CLASS}>الوصف</summary>
+              <p className="mt-3 whitespace-pre-line leading-loose">{description}</p>
+            </details>
+          ) : null}
+          {hasNotes ? (
+            <details className="rounded-xl border border-chocolate/20 bg-beige p-4">
+              <summary className={SUMMARY_CLASS}>النوتات العطرية</summary>
+              <dl className="mt-3 grid gap-2 leading-loose">
+                {concentration && (
+                  <div className="flex gap-3">
+                    <dt className="font-bold">التركيز</dt>
+                    <dd>{getConcentrationLabel(concentration)}</dd>
+                  </div>
+                )}
+                {NOTE_ROWS.map(({ key, label }) =>
+                  notes?.[key]?.length ? (
+                    <div key={key} className="flex gap-3">
+                      <dt className="font-bold">{label}</dt>
+                      <dd>{notes[key].join("، ")}</dd>
+                    </div>
+                  ) : null,
+                )}
+              </dl>
+            </details>
+          ) : null}
+          <details className="rounded-xl border border-chocolate/20 bg-beige p-4">
+            <summary className={SUMMARY_CLASS}>الشحن والدفع</summary>
+            <ul className="mt-3 list-inside list-disc leading-loose">
+              <li>{SHIPPING_NOTE}</li>
+              <li>{PAYMENT_NOTE}</li>
+            </ul>
+          </details>
+        </div>
       </div>
       </article>
       <RelatedProducts product={product} />

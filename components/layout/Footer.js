@@ -1,11 +1,11 @@
+import { Globe } from "lucide-react";
 import Link from "next/link";
+import { FacebookIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { DEVELOPER_LINKS, DEVELOPER_NAME } from "@/lib/developer";
 import { getCollections } from "@/lib/collections";
 import SocialLinks from "@/components/layout/SocialLinks";
 import {
   COMMERCIAL_REGISTRY,
-  DEVELOPER_LINKEDIN_URL,
-  DEVELOPER_NAME,
-  PORTFOLIO_URL,
   RESPONSE_HOURS,
   SITE_NAME,
   TAX_ID,
@@ -14,12 +14,19 @@ import {
 import { getTrustPoints } from "@/lib/trust";
 import { buildWhatsAppUrl, formatWhatsAppDisplay } from "@/lib/whatsapp";
 
+const DEV_ICONS = {
+  whatsapp: WhatsAppIcon,
+  linkedin: LinkedInIcon,
+  facebook: FacebookIcon,
+  portfolio: Globe,
+};
+
 const PAGE_LINKS = [
   { href: "/products", label: "المنتجات" },
   { href: "/collections", label: "الأقسام" },
   { href: "/about", label: "عننا" },
   { href: "/faq", label: "أسئلة شائعة" },
-  { href: "/shipping-returns", label: "الشحن والاسترجاع" },
+  { href: "/shipping", label: "الشحن والدفع" },
   { href: "/contact", label: "تواصل" },
 ];
 
@@ -33,7 +40,7 @@ export default function Footer() {
   ].filter(Boolean);
 
   return (
-    <footer className="bg-burgundy px-4 pb-24 pt-12 text-cream">
+    <footer data-reveal className="bg-burgundy px-4 pb-24 pt-12 text-cream">
       <div
         className={`mx-auto grid max-w-6xl gap-10 ${
           trustPoints.length > 0 || legal.length > 0
@@ -132,30 +139,32 @@ export default function Footer() {
         )}
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-chocolate pt-6 text-center text-sm text-cream/80 md:flex-row md:items-center md:justify-between">
-        <p className="flex items-center justify-center gap-3">
-          <a
-            href={PORTFOLIO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition hover:text-cream hover:underline"
-          >
-            تصميم وتطوير {DEVELOPER_NAME}
-          </a>
-          <a
-            href={DEVELOPER_LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`لينكدإن ${DEVELOPER_NAME}`}
-            dir="ltr"
-            className="transition hover:text-cream hover:underline"
-          >
-            LinkedIn
-          </a>
-        </p>
+      <div className="mx-auto mt-10 max-w-6xl border-t border-chocolate pt-6 text-center text-sm text-cream/80">
         <p>
           © {year} {SITE_NAME}. جميع الحقوق محفوظة.
         </p>
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-cream/70">
+          <span>تصميم وتطوير {DEVELOPER_NAME}</span>
+          <ul className="flex items-center">
+            {DEVELOPER_LINKS.map(({ key, label, href }) => {
+              const Icon = DEV_ICONS[key];
+              return (
+                <li key={key}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="flex size-9 items-center justify-center rounded-full transition hover:text-cream"
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </footer>
   );

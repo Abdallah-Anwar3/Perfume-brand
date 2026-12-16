@@ -10,14 +10,14 @@ export default function ServiceStrip() {
     return (
       <div className="mx-auto max-w-6xl px-4 py-4">
         <TodoNote>
-          سطر الثقة (الشحن، الاستبدال، أصلي 100%) بيظهر لما تتحط قيمه في lib/site.js.
+          سطر الثقة (الشحن والدفع) بيظهر لما تتحط قيمه في lib/site.js.
         </TodoNote>
       </div>
     );
   }
 
   return (
-    <section className="border-y border-gold/40 bg-beige">
+    <section data-reveal className="border-y border-gold/40 bg-beige">
       <ul className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm sm:flex-row sm:justify-center sm:gap-10">
         {points.map(({ key, Icon, label }) => (
           <li key={key} className="flex items-center justify-center gap-2">

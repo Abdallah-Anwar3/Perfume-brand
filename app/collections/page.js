@@ -22,7 +22,7 @@ export default function CollectionsPage() {
       <h1 className="mb-8 text-center text-3xl font-bold">الأقسام</h1>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {getCollections().map(({ slug, nameAr, nameEn, blurb }) => (
-          <li key={slug}>
+          <li key={slug} data-reveal>
             <Link
               href={`/collections/${slug}`}
               className="group flex h-full flex-col rounded-2xl border border-gold bg-beige p-6 transition hover:bg-burgundy hover:text-cream"

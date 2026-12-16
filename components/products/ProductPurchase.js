@@ -35,6 +35,13 @@ export default function ProductPurchase({ product }) {
         className="mt-3"
       />
 
+      {variants.length === 1 && variant.label && (
+        <p className="mt-4">
+          <span className="font-bold">الحجم: </span>
+          {variant.label}
+        </p>
+      )}
+
       {variants.length > 1 && (
         <div role="group" aria-label="اختر الحجم" className="mt-6">
           <p className="mb-2 font-bold">الحجم</p>
@@ -44,7 +51,7 @@ export default function ProductPurchase({ product }) {
 
               return (
                 <button
-                  key={item.ml}
+                  key={item.label ?? item.ml}
                   type="button"
                   onClick={() => setSelectedMl(item.ml)}
                   aria-pressed={isSelected}
@@ -55,7 +62,7 @@ export default function ProductPurchase({ product }) {
                       : "border-chocolate hover:bg-chocolate hover:text-cream"
                   }`}
                 >
-                  {item.ml} مل{!item.inStock && " — غير متوفر"}
+                  {item.label ?? `${item.ml} مل`}{!item.inStock && " — غير متوفر"}
                 </button>
               );
             })}

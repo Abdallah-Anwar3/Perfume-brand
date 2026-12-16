@@ -52,7 +52,7 @@ export default async function CollectionPage({ params }) {
         </span>
         <span className="text-burgundy">{collection.nameAr}</span>
       </nav>
-      <h1 className="text-center text-3xl font-bold">{collection.nameAr}</h1>
+      <h1 data-reveal className="text-center text-3xl font-bold">{collection.nameAr}</h1>
       <p dir="ltr" className="mt-1 text-center text-sm text-burgundy/85">
         {collection.nameEn}
       </p>

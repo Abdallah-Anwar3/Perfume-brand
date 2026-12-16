@@ -1,13 +1,11 @@
-import TodoNote from "@/components/ui/TodoNote";
-import { RETURN_WINDOW_DAYS, SHIPPING_NOTE } from "@/lib/site";
+import { PAYMENT_NOTE, SHIPPING_NOTE } from "@/lib/site";
 
 export const metadata = {
   title: "أسئلة شائعة",
-  description: "أسئلة متكررة عن الطلب والشحن والاسترجاع.",
+  description: "أسئلة متكررة عن الطلب والشحن والدفع.",
   alternates: { canonical: "/faq" },
 };
 
-// TODO(brand): confirm the shipping-cost and payment claims in the answers below.
 const faqs = [
   {
     question: "إزاي أطلب؟",
@@ -15,19 +13,12 @@ const faqs = [
       "افتح صفحة المنتج، اختار الحجم، واضغط اطلب على واتساب. الرسالة بتوصلنا وفيها اسم العطر والحجم والسعر، وبنأكد معاك التفاصيل والدفع.",
   },
   {
-    question: "هل الأسعار بتشمل الشحن؟",
-    answer:
-      "السعر المعروض هو سعر العطر فقط، والشحن بيتحدد حسب المحافظة. راسلنا على واتساب قبل الطلب وهنقولك تكلفة الشحن بالظبط.",
-  },
-  {
     question: "بتشحنوا لمين؟",
-    answer: null,
-    todo: "المحافظات التي تشحنون إليها ومدة الشحن",
+    answer: `${SHIPPING_NOTE}.`,
   },
   {
-    question: "هل يمكن الاسترجاع أو الاستبدال؟",
-    answer: null,
-    todo: "مدة الاسترجاع وشروطها",
+    question: "الدفع بيتم إزاي؟",
+    answer: `${PAYMENT_NOTE}.`,
   },
   {
     question: "إزاي أعرف العطر المناسب ليا؟",
@@ -67,21 +58,11 @@ export default function FaqPage() {
           >
             <summary className="cursor-pointer font-bold">{item.question}</summary>
             <div className="mt-3 leading-loose">
-              {item.answer ? (
-                <p>{item.answer}</p>
-              ) : (
-                <TodoNote>{item.todo}</TodoNote>
-              )}
+              <p>{item.answer}</p>
             </div>
           </details>
         ))}
       </div>
-      {SHIPPING_NOTE ? <p className="mt-6 text-sm">{SHIPPING_NOTE}</p> : null}
-      {RETURN_WINDOW_DAYS ? (
-        <p className="mt-2 text-sm">
-          مدة الاسترجاع: {RETURN_WINDOW_DAYS} يومًا.
-        </p>
-      ) : null}
     </div>
   );
 }

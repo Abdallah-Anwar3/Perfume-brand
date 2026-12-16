@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { BLUR_PLACEHOLDER } from "@/lib/images";
 import NoImagePanel from "@/components/products/NoImagePanel";
 
 export default function ProductGallery({ images, name }) {
@@ -29,8 +30,11 @@ export default function ProductGallery({ images, name }) {
         <Image
           src={safeImages[activeIndex].full}
           alt={name}
+          loading="eager"
           width={1200}
           height={1200}
+          placeholder="blur"
+          blurDataURL={BLUR_PLACEHOLDER}
           sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
           className={`size-full object-cover transition duration-300 ${
             zoomed ? "scale-150 cursor-zoom-out" : "cursor-zoom-in"

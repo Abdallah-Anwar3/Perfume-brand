@@ -21,7 +21,7 @@ export default async function ProductsPage({ searchParams }) {
         </span>
         <span className="text-burgundy">المنتجات</span>
       </nav>
-      <h1 className="mb-8 text-center text-3xl font-bold">المنتجات</h1>
+      <h1 data-reveal className="mb-8 text-center text-3xl font-bold">المنتجات</h1>
       <ProductCatalog
         products={getAllProducts()}
         categories={getCategories()}

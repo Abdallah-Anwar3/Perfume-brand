@@ -36,7 +36,7 @@ export default function Hero() {
   // The campaign art carries its own text and button, so nothing is drawn over it.
   if (slide?.image) {
     return (
-      <section className="bg-cream">
+      <section data-reveal className="bg-cream">
         <h1 className="sr-only">
           {SITE_NAME} — {SITE_TAGLINE}
         </h1>
