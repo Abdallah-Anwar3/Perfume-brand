@@ -22,7 +22,7 @@ export default function ContactPage() {
         </p>
       ) : null}
       {RESPONSE_HOURS ? (
-        <p className="mb-10 text-sm text-burgundy/85">مواعيد الرد: {RESPONSE_HOURS}</p>
+        <p className="mb-10 text-sm text-burgundy/85">{RESPONSE_HOURS}</p>
       ) : (
         <div className="mb-10" />
       )}
