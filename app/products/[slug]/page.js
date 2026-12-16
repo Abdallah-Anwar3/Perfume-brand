@@ -20,17 +20,18 @@ export async function generateMetadata({ params }) {
   if (!product) return {};
 
   const image = product.images?.[0]?.full;
+  const title = product.nameEn || product.name;
 
   return {
-    title: product.name,
+    title,
     description: product.description || undefined,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: "website",
-      title: product.name,
+      title,
       description: product.description || undefined,
       url: `/products/${product.slug}`,
-      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
+      ...(image ? { images: [{ url: image, alt: title }] } : {}),
     },
   };
 }
@@ -45,7 +46,8 @@ export default async function ProductPage({ params }) {
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name,
+    name: product.nameEn || name,
+    ...(product.nameEn ? { alternateName: name } : {}),
     description: description || undefined,
     category,
     image: (images ?? []).map((image) => `${SITE_URL}${image.full}`),
@@ -80,7 +82,7 @@ export default async function ProductPage({ params }) {
         <span aria-hidden="true" className="px-2">
           /
         </span>
-        <span className="text-burgundy">{name}</span>
+        <span className="text-burgundy">{product.nameEn || name}</span>
       </nav>
       <article className="mx-auto grid max-w-6xl gap-8 px-4 py-6 pb-28 md:grid-cols-2 md:pb-10">
       <script

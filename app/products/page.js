@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProductCatalog from "@/components/products/ProductCatalog";
-import { getAllProducts, getCategories } from "@/lib/products";
+import { getAllProducts, getCategories, getFamilies } from "@/lib/products";
 
 export const metadata = {
   title: "المنتجات",
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default async function ProductsPage({ searchParams }) {
-  const { category } = await searchParams;
+  const { category, family } = await searchParams;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -26,6 +26,8 @@ export default async function ProductsPage({ searchParams }) {
         products={getAllProducts()}
         categories={getCategories()}
         initialCategory={typeof category === "string" ? category : undefined}
+        families={getFamilies()}
+        initialFamily={typeof family === "string" ? family : undefined}
       />
     </div>
   );

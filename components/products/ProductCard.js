@@ -4,6 +4,7 @@ import DiscountBadge from "@/components/ui/DiscountBadge";
 import NoImagePanel from "@/components/products/NoImagePanel";
 import PriceTag from "@/components/ui/PriceTag";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { getCollectionBySlug } from "@/lib/collections";
 import { getDefaultVariant, getVariants } from "@/lib/products";
 import { getFacebookPageUrl } from "@/lib/site";
 import { buildProductMessage } from "@/lib/whatsapp";
@@ -16,6 +17,7 @@ export default function ProductCard({ product }) {
   const sizeLabel = Number.isFinite(variant?.ml) ? `${variant.ml} مل` : "";
   const moreSizes = variantCount > 1 ? ` · + ${variantCount - 1} أحجام` : "";
   const facebookUrl = getFacebookPageUrl();
+  const collection = getCollectionBySlug(product.collection);
 
   return (
     <article className="group flex h-full flex-col rounded-2xl bg-beige p-3">
@@ -31,6 +33,11 @@ export default function ProductCard({ product }) {
             />
           ) : (
             <NoImagePanel name={name} />
+          )}
+          {collection && (
+            <span className="absolute left-2 top-2 rounded-full bg-cream px-2.5 py-0.5 text-xs font-bold text-burgundy">
+              {collection.nameAr}
+            </span>
           )}
           {variant && (
             <DiscountBadge

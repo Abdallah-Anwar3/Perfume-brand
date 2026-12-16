@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getCollections } from "@/lib/collections";
 import SocialLinks from "@/components/layout/SocialLinks";
 import {
   COMMERCIAL_REGISTRY,
@@ -15,6 +16,7 @@ import { buildWhatsAppUrl, formatWhatsAppDisplay } from "@/lib/whatsapp";
 
 const PAGE_LINKS = [
   { href: "/products", label: "المنتجات" },
+  { href: "/collections", label: "الأقسام" },
   { href: "/about", label: "عننا" },
   { href: "/faq", label: "أسئلة شائعة" },
   { href: "/shipping-returns", label: "الشحن والاسترجاع" },
@@ -34,7 +36,9 @@ export default function Footer() {
     <footer className="bg-burgundy px-4 pb-24 pt-12 text-cream">
       <div
         className={`mx-auto grid max-w-6xl gap-10 ${
-          trustPoints.length > 0 || legal.length > 0 ? "md:grid-cols-4" : "md:grid-cols-3"
+          trustPoints.length > 0 || legal.length > 0
+            ? "sm:grid-cols-2 lg:grid-cols-5"
+            : "sm:grid-cols-2 lg:grid-cols-4"
         }`}
       >
         <div>
@@ -47,6 +51,22 @@ export default function Footer() {
             <SocialLinks />
           </div>
         </div>
+
+        <nav aria-label="الأقسام">
+          <h2 className="text-base font-bold">الأقسام</h2>
+          <ul className="mt-3 space-y-2 text-sm text-cream/80">
+            {getCollections().map(({ slug, nameAr }) => (
+              <li key={slug}>
+                <Link
+                  href={`/collections/${slug}`}
+                  className="transition hover:text-cream hover:underline"
+                >
+                  {nameAr}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <nav aria-label="روابط مهمة">
           <h2 className="text-base font-bold">روابط مهمة</h2>

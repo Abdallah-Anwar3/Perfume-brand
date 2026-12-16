@@ -14,9 +14,18 @@ const SORT_OPTIONS = [
   { value: "price-desc", label: "السعر: من الأعلى" },
 ];
 
-export default function ProductCatalog({ products, categories, initialCategory }) {
+export default function ProductCatalog({
+  products,
+  categories,
+  initialCategory,
+  families = [],
+  initialFamily,
+}) {
   const [selected, setSelected] = useState(
     initialCategory && categories.includes(initialCategory) ? initialCategory : ALL,
+  );
+  const [family, setFamily] = useState(
+    initialFamily && families.includes(initialFamily) ? initialFamily : ALL,
   );
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
@@ -25,6 +34,7 @@ export default function ProductCatalog({ products, categories, initialCategory }
   const visible = useMemo(() => {
     const term = query.trim();
     let list = products.filter((product) => selected === ALL || product.category === selected);
+    if (family !== ALL) list = list.filter((product) => product.family === family);
 
     if (term) {
       list = list.filter((product) =>
@@ -48,7 +58,7 @@ export default function ProductCatalog({ products, categories, initialCategory }
       return [...list].sort((a, b) => getStartingPrice(b) - getStartingPrice(a));
     }
     return [...list].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false));
-  }, [products, selected, query, sort]);
+  }, [products, selected, family, query, sort]);
 
   const shown = visible.slice(0, visibleCount);
 
@@ -64,6 +74,33 @@ export default function ProductCatalog({ products, categories, initialCategory }
         selected={selected}
         onSelect={(category) => update(() => setSelected(category))}
       />
+
+      {families.length > 0 && (
+        <div
+          role="group"
+          aria-label="تصفية حسب العائلة العطرية"
+          className="-mt-4 mb-8 flex flex-wrap justify-center gap-2"
+        >
+          {[ALL, ...families].map((item) => {
+            const isSelected = item === family;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => update(() => setFamily(item))}
+                className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                  isSelected
+                    ? "border-gold bg-burgundy font-bold text-cream"
+                    : "border-chocolate/40 hover:bg-chocolate hover:text-cream"
+                }`}
+              >
+                {item === ALL ? "كل العائلات" : item}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <label className="flex-1">
