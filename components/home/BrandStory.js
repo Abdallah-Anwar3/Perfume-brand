@@ -17,7 +17,7 @@ export default function BrandStory() {
           />
         </div>
       ) : null}
-      <div className="max-w-2xl">
+      <div className={STORY_IMAGE ? "max-w-2xl" : "mx-auto max-w-2xl rounded-3xl border border-chocolate/15 bg-beige/60 px-6 py-10 text-center sm:px-10"}>
         <p className="text-sm font-bold text-burgundy">عن {SITE_NAME}</p>
         <h2 className="mt-2 text-2xl font-bold md:text-3xl">{SITE_TAGLINE}</h2>
         {/* TODO(brand): replace with the real brand story: who picks the perfumes and how. */}

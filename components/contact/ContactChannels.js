@@ -2,7 +2,7 @@ import { SOCIAL_LINKS } from "@/lib/social";
 
 export default function ContactChannels() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       {SOCIAL_LINKS.map(({ href, label, Icon }) => (
         <li key={label}>
           <a

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import HeaderActions from "@/components/layout/HeaderActions";
 import MobileMenu from "@/components/layout/MobileMenu";
 import StickyHeader from "@/components/layout/StickyHeader";
 import NavLinks from "@/components/layout/NavLinks";
@@ -13,8 +14,8 @@ export default function Header() {
     <>
       <AnnouncementBar />
       <StickyHeader>
-        <div className="mx-auto flex h-16 max-w-6xl items-center transition-[height] duration-300 group-data-[scrolled=true]:h-12 justify-between px-4">
-          <Link href="/" className="block">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 transition-[height] duration-300 group-data-[scrolled=true]:h-12">
+          <Link href="/" className="block shrink-0">
             <Image
               src="/brand/logo-header-gold.png"
               alt="أثر العود"
@@ -26,7 +27,10 @@ export default function Header() {
           <nav className="hidden md:block">
             <NavLinks className="flex gap-8" />
           </nav>
-          <MobileMenu categories={categories} />
+          <div className="flex items-center gap-1">
+            <HeaderActions />
+            <MobileMenu categories={categories} />
+          </div>
         </div>
         {categories.length > 0 && (
           <nav

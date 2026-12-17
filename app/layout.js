@@ -1,8 +1,11 @@
 import { Cairo, Tajawal } from "next/font/google";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import RevealObserver from "@/components/ui/RevealObserver";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import CartDrawer from "@/components/store/CartDrawer";
+import QuickSearchModal from "@/components/store/QuickSearchModal";
+import StoreProvider from "@/components/store/StoreProvider";
+import RevealObserver from "@/components/ui/RevealObserver";
 import {
   FACEBOOK_URL,
   INSTAGRAM_URL,
@@ -88,25 +91,29 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
-        <RevealObserver />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-gold focus:bg-burgundy focus:px-5 focus:py-3 focus:font-bold focus:text-cream"
-        >
-          تخطَّ إلى المحتوى
-        </a>
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <FloatingWhatsApp />
+        <StoreProvider>
+          <RevealObserver />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organisationJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-gold focus:bg-burgundy focus:px-5 focus:py-3 focus:font-bold focus:text-cream"
+          >
+            تخطَّ إلى المحتوى
+          </a>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+          <CartDrawer />
+          <QuickSearchModal />
+        </StoreProvider>
       </body>
     </html>
   );
