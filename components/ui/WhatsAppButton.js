@@ -9,6 +9,13 @@ const SIZE_CLASSES = {
   sm: "px-3 py-2.5 text-xs sm:text-sm",
 };
 
+const TONE_CLASSES = {
+  // Default: burgundy button with a thin gold border, for cream and beige surfaces.
+  default: "border border-gold bg-burgundy text-cream hover:bg-chocolate",
+  // For burgundy or photo surfaces, where a burgundy button would disappear.
+  light: "border border-gold bg-cream text-burgundy hover:bg-beige",
+};
+
 const ICON_CLASSES = {
   md: "size-5",
   sm: "size-4",
@@ -18,6 +25,7 @@ export default function WhatsAppButton({
   message,
   source = "unknown",
   size = "md",
+  tone = "default",
   children,
   className = "",
 }) {
@@ -27,7 +35,7 @@ export default function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(source)}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-brass font-bold text-deep transition hover:brightness-110 ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-bold transition ${TONE_CLASSES[tone]} ${SIZE_CLASSES[size]} ${className}`}
     >
       <MessageCircle
         className={`shrink-0 ${ICON_CLASSES[size]}`}

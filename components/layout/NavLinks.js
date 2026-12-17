@@ -18,7 +18,11 @@ export default function NavLinks({ className = "", onNavigate }) {
               href={href}
               onClick={onNavigate}
               aria-current={isActive ? "page" : undefined}
-              className={`block py-2 transition hover:text-brass ${isActive ? "text-brass" : ""}`}
+              className={`block py-2 transition hover:text-cream ${
+                isActive
+                  ? "text-cream underline decoration-gold decoration-2 underline-offset-8"
+                  : "text-beige"
+              }`}
             >
               {label}
             </Link>

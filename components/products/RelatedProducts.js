@@ -7,7 +7,7 @@ export default function RelatedProducts({ product, limit = 4 }) {
   if (!related.length) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-16">
+    <section data-reveal className="mx-auto max-w-6xl px-4 pb-16">
       <SectionHeading>منتجات مشابهة</SectionHeading>
       <ProductGrid products={related} />
     </section>

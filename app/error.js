@@ -16,7 +16,7 @@ export default function Error({ error, reset }) {
       <button
         type="button"
         onClick={reset}
-        className="rounded-full bg-brass px-7 py-3 font-bold text-deep transition hover:brightness-110"
+        className="rounded-full border border-gold bg-burgundy px-7 py-3 font-bold text-cream transition hover:bg-chocolate"
       >
         إعادة المحاولة
       </button>

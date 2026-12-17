@@ -6,7 +6,7 @@ export default function DiscountBadge({ price, oldPrice, className = "" }) {
 
   return (
     <span
-      className={`inline-block rounded-full bg-brass px-3 py-1 text-sm font-bold text-deep ${className}`}
+      className={`inline-block rounded-full bg-burgundy px-3 py-1 text-sm font-bold text-cream ${className}`}
     >
       خصم {percent}%
     </span>
