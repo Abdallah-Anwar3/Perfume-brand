@@ -24,7 +24,7 @@ export default function RevealObserver() {
           io.unobserve(entry.target);
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.04 },
     );
 
     const scan = () => {

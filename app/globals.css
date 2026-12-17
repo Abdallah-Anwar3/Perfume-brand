@@ -52,6 +52,13 @@
     line-height: 1.6;
   }
 
+  /* Hide native clear button so our custom clear icon is never duplicated. */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
   /* Visible on cream and on burgundy: a cream ring with a burgundy halo. */
   :focus-visible {
     outline: 2px solid var(--color-burgundy);
@@ -89,6 +96,15 @@
   }
 }
 
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -101,6 +117,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .drawer-panel {
     animation: drawer-in 280ms ease-out;
+  }
+
+  .drawer-panel-left {
+    animation: drawer-in-left 280ms ease-out;
   }
 
   .drawer-backdrop {

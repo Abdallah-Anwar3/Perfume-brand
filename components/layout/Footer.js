@@ -98,7 +98,10 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="transition hover:text-cream hover:underline"
               >
-                واتساب {formatWhatsAppDisplay()}
+                واتساب{" "}
+                <span dir="ltr" className="inline-block">
+                  {formatWhatsAppDisplay()}
+                </span>
               </a>
             </li>
             {RESPONSE_HOURS && <li>{RESPONSE_HOURS}</li>}
