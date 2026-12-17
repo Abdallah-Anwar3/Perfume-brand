@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart, Search, X } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import CategoryFilter from "@/components/products/CategoryFilter";
 import ProductGrid from "@/components/products/ProductGrid";
@@ -21,17 +22,25 @@ const SORT_OPTIONS = [
   { value: "price-desc", label: "السعر: من الأعلى" },
 ];
 
-export default function ProductCatalog({
+export default function ProductCatalog(props) {
+  const searchParams = useSearchParams();
+  return <ProductCatalogInner key={searchParams.toString()} {...props} searchParams={searchParams} />;
+}
+
+function ProductCatalogInner({
   products,
   categories,
-  initialCategory,
   collections = [],
-  initialCollection,
   families = [],
-  initialFamily,
-  initialQuery = "",
-  initialFavoritesOnly = false,
+  searchParams,
 }) {
+  const initialCategory = searchParams.get("category");
+  const initialCollection = searchParams.get("collection");
+  const initialFamily = searchParams.get("family");
+  const initialQuery = searchParams.get("q") ?? "";
+  const favoritesParam = searchParams.get("favorites");
+  const initialFavoritesOnly = favoritesParam === "1" || favoritesParam === "true";
+
   const { favorites, favoritesCount } = useStore();
   const [selected, setSelected] = useState(
     initialCategory && categories.includes(initialCategory) ? initialCategory : ALL,

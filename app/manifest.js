@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 export default function manifest() {

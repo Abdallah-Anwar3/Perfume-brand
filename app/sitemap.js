@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getCollections } from "@/lib/collections";
 import { getAllProducts } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
