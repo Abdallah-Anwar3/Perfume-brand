@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import ProductCatalog from "@/components/products/ProductCatalog";
 import { getCollections } from "@/lib/collections";
 import { getAllProducts, getCategories, getFamilies } from "@/lib/products";
@@ -9,13 +10,7 @@ export const metadata = {
   alternates: { canonical: "/products" },
 };
 
-export default async function ProductsPage({ searchParams }) {
-  const { category, family, collection, q, favorites } = await searchParams;
-
-  const catalogKey = [category, collection, family, q, favorites]
-    .map((v) => (typeof v === "string" ? v : ""))
-    .join("|");
-
+export default function ProductsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <nav aria-label="مسار التنقل" className="mb-6 text-sm text-burgundy/85">
@@ -30,18 +25,14 @@ export default async function ProductsPage({ searchParams }) {
       <h1 data-reveal className="mb-8 text-center text-3xl font-bold">
         المنتجات
       </h1>
-      <ProductCatalog
-        key={catalogKey}
-        products={getAllProducts()}
-        categories={getCategories()}
-        initialCategory={typeof category === "string" ? category : undefined}
-        collections={getCollections()}
-        initialCollection={typeof collection === "string" ? collection : undefined}
-        families={getFamilies()}
-        initialFamily={typeof family === "string" ? family : undefined}
-        initialQuery={typeof q === "string" ? q : ""}
-        initialFavoritesOnly={favorites === "1" || favorites === "true"}
-      />
+      <Suspense fallback={null}>
+        <ProductCatalog
+          products={getAllProducts()}
+          categories={getCategories()}
+          collections={getCollections()}
+          families={getFamilies()}
+        />
+      </Suspense>
     </div>
   );
 }
