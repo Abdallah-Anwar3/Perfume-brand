@@ -1,85 +1,52 @@
-"use client";
-
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import { CAMPAIGN_SLIDES } from "@/data/campaign";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
-
-// Desktop and mobile art are separate files, so a <picture> lets the browser download only one.
-function SlideImage({ slide }) {
-  const common = { alt: slide.imageAlt ?? "", fill: true, sizes: "100vw", quality: 80 };
-  const desktop = getImageProps({ ...common, src: slide.image });
-  const mobile = getImageProps({ ...common, src: slide.mobileImage ?? slide.image });
-  const { srcSet: mobileSrcSet, ...imgProps } = mobile.props;
-
-  return (
-    <picture>
-      <source media="(min-width: 768px)" srcSet={desktop.props.srcSet} />
-      <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
-      <img
-        {...imgProps}
-        alt={slide.imageAlt ?? ""}
-        loading="eager"
-        fetchPriority="high"
-        className="object-cover"
-      />
-    </picture>
-  );
-}
 
 export default function Hero() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const slide = CAMPAIGN_SLIDES[activeIndex];
-
-  // The campaign art carries its own text and button, so nothing is drawn over it.
-  if (slide?.image) {
-    return (
-      <section data-reveal className="bg-cream">
-        <h1 className="sr-only">
-          {SITE_NAME} — {SITE_TAGLINE}
-        </h1>
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[1440px] overflow-hidden md:aspect-[16/9]">
-          <Link
-            href={slide.href ?? "/products"}
-            aria-label={`${SITE_NAME} — ${slide.ctaLabel ?? "اتفرج على العطور"}`}
-            className="absolute inset-0 block"
-          >
-            <SlideImage slide={slide} />
-          </Link>
-          {CAMPAIGN_SLIDES.length > 1 && (
-            <ul className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-              {CAMPAIGN_SLIDES.map((item, index) => (
-                <li key={item.image}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`الشريحة ${index + 1}`}
-                    aria-pressed={index === activeIndex}
-                    className={`size-2.5 rounded-full border border-burgundy transition ${
-                      index === activeIndex ? "bg-burgundy" : "bg-cream"
-                    }`}
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-    );
-  }
-
-  // No campaign art yet: branded panel with the tagline and the WhatsApp button.
   return (
-    <section className="bg-burgundy text-cream">
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-[1440px] overflow-hidden md:aspect-[16/9]">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_0%,var(--color-chocolate)_0%,var(--color-burgundy)_65%)]" />
-        <div className="relative z-10 flex h-full max-w-xl flex-col justify-end gap-4 p-6 md:p-12">
-          <h1>{SITE_TAGLINE}</h1>
-          <WhatsAppButton source="hero" tone="light" className="w-fit">
-            اطلب على واتساب
-          </WhatsAppButton>
+    <section className="overflow-x-clip bg-cream">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-12 md:gap-10 md:py-12 lg:py-16">
+        <div className="order-1 flex justify-center md:order-2 md:col-span-6">
+          <Image
+            src="/products/p7.webp"
+            alt="زجاجة عطر بلاس روز من أثر العود"
+            width={1000}
+            height={1000}
+            priority
+            quality={80}
+            sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 260px"
+            className="-my-3 h-auto w-full max-w-[260px] select-none object-contain mix-blend-multiply sm:max-w-[320px] md:-my-6 md:max-w-[440px] lg:max-w-[500px]"
+          />
+        </div>
+
+        <div className="order-2 flex flex-col items-center text-center md:order-1 md:col-span-6 md:items-start md:text-right">
+          <p className="font-heading text-base font-medium text-chocolate/85 sm:text-lg">
+            عطور شرقية مختارة
+          </p>
+          <span
+            aria-hidden="true"
+            className="mt-2 h-0.5 w-12 rounded-full bg-gold"
+          />
+
+          <h1 className="mt-4 font-heading text-5xl font-extrabold leading-tight text-burgundy sm:text-6xl lg:text-7xl">
+            أثر العود
+          </h1>
+
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-chocolate/90 sm:text-xl lg:text-2xl">
+            عطور مختارة بعناية، تفضل معاك
+          </p>
+
+          <Link
+            href="/products"
+            className="mt-7 inline-flex items-center justify-center rounded-full border border-gold bg-burgundy px-9 py-3.5 font-heading text-base font-bold text-cream shadow-sm transition hover:bg-chocolate sm:text-lg"
+          >
+            اتفرج على العطور
+          </Link>
+
+          <ul className="mt-7 space-y-1 text-sm leading-relaxed text-chocolate/80 sm:text-base">
+            <li>شحن لكل المحافظات</li>
+            <li>ديبوزت عند الطلب</li>
+            <li>والباقي عند الاستلام</li>
+          </ul>
         </div>
       </div>
     </section>
