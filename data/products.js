@@ -61,7 +61,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -105,7 +105,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -148,7 +148,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -189,7 +189,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -233,7 +233,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -276,7 +276,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -318,7 +318,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -361,7 +361,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -403,7 +403,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -445,7 +445,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -488,7 +488,7 @@ export const products = [
       {
         "ml": 150,
         "label": "150 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -531,7 +531,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -573,7 +573,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -618,7 +618,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -662,7 +662,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -704,7 +704,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -745,7 +745,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -787,7 +787,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -829,7 +829,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -873,7 +873,7 @@ export const products = [
       {
         "ml": 100,
         "label": "100 مل",
-        "price": 1850,
+        "price": 1800,
         "oldPrice": 2000,
         "inStock": true
       }
@@ -1003,7 +1003,7 @@ export const products = [
       {
         "ml": null,
         "label": "9 × 10 مل",
-        "price": 2500,
+        "price": 2200,
         "oldPrice": 3000,
         "inStock": true
       }
